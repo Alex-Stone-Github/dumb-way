@@ -10,20 +10,27 @@
 #include <drm/drm_fourcc.h>
 
 
-#define MAX_PLANES 4
+struct ServerDMABufParams {
+    int32_t fd;
+    uint32_t offset;
+    uint32_t stride;
+    uint64_t modifier;
+};
 struct ServerDMABuf {
     struct wl_resource* resource;
+    struct ServerDMABufParams params;
     uint32_t width, height;
     uint32_t format;
-    uint64_t modifier;
-    uint32_t num_planes;
-    uint32_t fds[MAX_PLANES];
-    uint32_t offsets[MAX_PLANES];
-    uint32_t strides[MAX_PLANES];
 };
 struct ServerState {
     struct wl_display* display;
-    struct wl_list surfaces;
+
+    struct ServerSurface *one_client_surface;
+
+    dev_t main_device;
+    int32_t format_table_fd;
+    size_t format_table_size;
+    size_t num_formats;
 };
 struct ServerSurface {
     struct wl_resource* resource;
@@ -32,6 +39,7 @@ struct ServerSurface {
     // pending buffer / draw thing
     uint32_t width, height;
     struct wl_resource* pending_buffer;
+    struct wl_resource* active_buffer;
     struct wl_resource* pending_frame_cb;
     struct wl_resource* active_frame_cb;
 
@@ -57,6 +65,9 @@ void bind_xdg_wm_base(struct wl_client* client, void* data,
         uint32_t version, uint32_t id);
 void bind_compositor(struct wl_client* client, void* data,
         uint32_t version, uint32_t id);
+
+int32_t server_create(struct ServerState *server, const char** socket_name,
+        const char* render_node_path);
 
 
 extern const struct zwp_linux_dmabuf_v1_interface dmabuf_impl;

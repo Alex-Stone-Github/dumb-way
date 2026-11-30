@@ -39,7 +39,7 @@ executable('client', 'client.c', 'common.c', xdg_shell_glue,
   dependencies: client_deps)
 
 executable('server', 
-  'server.c', 'common.c', 'server-way.c', 'server-backend.c', 
+  'server.c', 'common.c', 'server-way.c', 'server-backend.c', 'cvt.c',
   xdg_shell_glue, dmabuff_glue,
   install: true,
   dependencies: server_deps)

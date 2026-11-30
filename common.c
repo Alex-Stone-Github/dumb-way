@@ -1,3 +1,6 @@
+#define EGL_EGLEXT_PROTOTYPES
+#define GL_GLEXT_PROTOTYPES
+
 #include <assert.h>
 #include <unistd.h>
 #include <stddef.h>
@@ -129,9 +132,7 @@ void init_egl(struct Global* global) {
     printf("EGL D. Making the egl current\n");
     eglMakeCurrent(global->egl_display, global->egl_surface, global->egl_surface,
         global->egl_context);
-
     eglSwapInterval(global->egl_display, 0);
-    printf("EGL D. Exiting making the context current with swapinterval \n");
 }
 
 void init_connect(struct Global *global) {
